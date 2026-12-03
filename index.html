@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GZ BANK invoice payment portal">
+<title>GZ BANK | Invoice Payments</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--ink:#182b3a;--muted:#627587;--line:#dce5ec;--bg:#f4f7fa}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;letter-spacing:.4px}
+.mark{background:#fff;color:var(--navy);width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-weight:900}
+header a{color:#e5eef5;text-decoration:none;font-size:.9rem}
+.hero{background:linear-gradient(135deg,#102a43,#194c73);color:white;padding:58px 5% 76px}
+.inner{max-width:1050px;margin:auto}.eyebrow{color:#b9d0e3;text-transform:uppercase;letter-spacing:1.7px;font-size:.75rem;font-weight:bold}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:14px 0;max-width:680px}
+.hero p{color:#d5e3ef;max-width:600px;line-height:1.65}
+main{max-width:1050px;margin:-38px auto 60px;padding:0 18px;display:grid;grid-template-columns:1.4fr .8fr;gap:22px;position:relative}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 12px 35px #102a4312}
+h2{margin:0 0 8px}.sub{color:var(--muted);font-size:.94rem;line-height:1.5;margin:0 0 22px}
+label{display:block;font-size:.88rem;font-weight:bold;margin:17px 0 7px}
+input,select{width:100%;padding:13px 14px;border:1px solid #cbd7e1;border-radius:10px;font:inherit}
+input:focus,select:focus{outline:2px solid #b7d8f0;border-color:var(--blue)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{width:100%;padding:15px;border:0;border-radius:11px;background:var(--blue);color:#fff;font-weight:bold;font-size:1rem;margin-top:22px;cursor:pointer}
+.notice{display:none;margin-top:15px;padding:13px;background:#fff8e6;border:1px solid #f0d99a;border-radius:10px;color:#654d12;font-size:.9rem;line-height:1.5}.notice.show{display:block}
+.feature{display:flex;gap:12px;margin:18px 0}.icon{width:34px;height:34px;flex:none;border-radius:10px;background:#eaf3fa;color:var(--blue);display:grid;place-items:center;font-weight:bold}
+.feature strong{display:block;font-size:.93rem;margin:1px 0 4px}.feature span{color:var(--muted);font-size:.85rem;line-height:1.45}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 10px;font-size:.8rem}
+footer{text-align:center;color:#738596;padding:0 18px 32px;font-size:.82rem;line-height:1.6}
+@media(max-width:760px){main{grid-template-columns:1fr;margin-top:-30px}.hero{padding:44px 6% 65px}.card{padding:21px}}
+@media(max-width:420px){.row{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">GZ</span><span>GZ BANK</span></div>
+  <a href="mailto:contact@example.com">Contact</a>
+</header>
+<section class="hero"><div class="inner">
+  <div class="eyebrow">International invoice payments</div>
+  <h1>Payments made simple.</h1>
+  <p>Pay an invoice from wherever you are. Enter your invoice details, choose your currency and continue to a secure payment provider.</p>
+</div></section>
+<main>
+<section class="card">
+  <h2>Pay an invoice</h2>
+  <p class="sub">Enter the details shown on your invoice. Card payments will be handled by an approved payment provider.</p>
+  <form id="invoiceForm">
+    <label for="invoice">Invoice number</label><input id="invoice" placeholder="e.g. GZ-INV-10025" maxlength="40" required>
+    <label for="customer">Your name or business name</label><input id="customer" placeholder="Enter your name" maxlength="100" required>
+    <div class="row">
+      <div><label for="amount">Amount</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+      <div><label for="currency">Currency</label><select id="currency"><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — British Pound</option><option value="NGN">NGN — Nigerian Naira</option></select></div>
+    </div>
+    <label for="email">Email address for receipt</label><input id="email" type="email" placeholder="you@example.com" required>
+    <button type="submit">Continue to payment</button>
+    <div class="notice" id="notice" role="status"></div>
+  </form>
+</section>
+<aside class="card">
+  <h3>Simple, clear payments</h3>
+  <div class="feature"><div class="icon">✓</div><div><strong>Invoice-based payments</strong><span>Enter your invoice reference and amount due.</span></div></div>
+  <div class="feature"><div class="icon">◎</div><div><strong>Four currencies</strong><span>USD, EUR, GBP and NGN payment options.</span></div></div>
+  <div class="feature"><div class="icon">▣</div><div><strong>Secure checkout</strong><span>Card details must be entered only on the payment provider's hosted checkout.</span></div></div>
+  <div class="pills"><span class="pill">🇺🇸 USD</span><span class="pill">🇪🇺 EUR</span><span class="pill">🇬🇧 GBP</span><span class="pill">🇳🇬 NGN</span></div>
+</aside>
+</main>
+<footer>© <span id="year"></span> GZ BANK. All rights reserved.<br>
+This is a prototype, not a licensed bank or live payment service. It does not collect card details or process payments. A verified payment gateway and secure backend must be connected before accepting real payments.</footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+// Demonstration only: no charge is made and no payment is created.
+document.getElementById('invoiceForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const inv=document.getElementById('invoice').value.trim(),name=document.getElementById('customer').value.trim(),
+ amount=Number(document.getElementById('amount').value),currency=document.getElementById('currency').value,
+ email=document.getElementById('email').value.trim(),notice=document.getElementById('notice');
+ if(!inv||!name||!email||!Number.isFinite(amount)||amount<=0)return;
+ notice.textContent=`DEMO ONLY: ${inv} — ${name} — ${amount.toFixed(2)} ${currency}. No money has been charged. Payment processing is not connected yet.`;
+ notice.classList.add('show');
+});
+</script>
+</body></html>
